@@ -3,7 +3,6 @@
 import React from "react";
 import Button from "@/components/Button/Button";
 import { ChevronRight } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -22,10 +21,8 @@ export default function HeroBanner({
   subtitle,
   image = "/images/image@2x.jpeg",
   btnText = "Get Started",
-  btnLink = "#",
+  btnLink = "/academy",
 }: HeroBannerProps) {
-  const router = useRouter();
-
   return (
     <section className="container px-6 py-6 sm:py-16 xl:px-0">
       <div className="h-[600px] flex flex-end bg-cover rounded-[30px] object-cover bg-center bg-no-repeat relative">
@@ -63,14 +60,13 @@ export default function HeroBanner({
               viewport={{ once: false, amount: 0.1 }}
               className="flex text-start text-main"
             >
-              <Link href={btnLink || ""} target="_blank">
+              <Link href={btnLink}>
                 <Button
                   bgColor="bg-fill-brand-secondary"
                   size="medium"
                   icon={<ChevronRight />}
                   rounded="full"
                   className="mt-5 text-start font-semibold"
-                  onClick={() => router.push("/academy")}
                 >
                   {btnText}
                 </Button>
