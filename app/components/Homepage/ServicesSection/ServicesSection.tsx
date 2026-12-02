@@ -62,7 +62,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
         >
           <ServiceCard
             title="Consulting"
-            description="Change how your organisation delivers. Our consultants work alongside your leaders and teams to deliver strategic initiatives, building your people's capability as they go."
+            description="Transform how your organisation delivers. Our consultants work alongside your leaders and teams to deliver strategic initiatives, building your people's capability as they go."
             bgColor="bg-[#02374B]"
             href="/consulting"
             buttonText="See consulting services"
