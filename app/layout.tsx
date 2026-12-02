@@ -14,7 +14,10 @@ const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-primary",
   display: "swap",
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  // Variable font with the optical-size axis, so large headings use the
+  // display cut (font-variation-settings "opsz" 96) rather than the text cut.
+  weight: "variable",
+  axes: ["opsz"],
 });
 
 const inter = Inter({

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { ChevronRight } from "lucide-react";
 
 interface ConsultancyServiceItemProps {
@@ -20,12 +20,51 @@ const ConsultancyServiceItem: React.FC<ConsultancyServiceItemProps> = ({
   isOpen,
   onToggle,
 }) => {
+  const itemRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const clicked = useRef(false);
+
+  // After a click, once the previous item has closed and this one has
+  // rendered its content, bring the whole item into view if it isn't already.
+  useEffect(() => {
+    if (!clicked.current || !isOpen) return;
+    clicked.current = false;
+    const frame = requestAnimationFrame(() => {
+      const item = itemRef.current;
+      if (!item) return;
+      const top = item.getBoundingClientRect().top;
+      const navOffset = parseFloat(getComputedStyle(item).scrollMarginTop) || 0;
+      // The content grows over the max-height transition, so use its full height.
+      const growth =
+        (contentRef.current?.scrollHeight ?? 0) -
+        (contentRef.current?.clientHeight ?? 0);
+      const bottom = item.getBoundingClientRect().bottom + growth;
+      if (top < navOffset || bottom > window.innerHeight) {
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        item.scrollIntoView({
+          block: "start",
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen]);
+
+  const handleClick = () => {
+    clicked.current = true;
+    onToggle();
+  };
+
   return (
     <div
-      className={`transition-all rounded-t-[20px]  p-4  last:rounded-b-[20px]  ${backgroundColor}`}
+      ref={itemRef}
+      className={`transition-all rounded-t-[20px]  p-4  last:rounded-b-[20px] scroll-mt-28 ${backgroundColor}`}
     >
       <button
-        onClick={onToggle}
+        onClick={handleClick}
+        aria-expanded={isOpen}
         className="w-full text-left p-4 sm:p-6 flex justify-between items-center"
       >
         <h3 className="text-xl sm:text-2xl font-secondary font-semibold ">
@@ -34,6 +73,7 @@ const ConsultancyServiceItem: React.FC<ConsultancyServiceItemProps> = ({
       </button>
 
       <div
+        ref={contentRef}
         className={`overflow-hidden transition-all duration-1000 ease-in-out ${
           isOpen ? "max-h-[1000px]" : "max-h-0"
         }`}

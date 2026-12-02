@@ -54,6 +54,7 @@ export default async function Home() {
       <JsonLd data={[organizationSchema, websiteSchema, ...localBusinessSchemas]} />
       <HeroSection
         title={heroData.title}
+        titleEnd={heroData.titleEnd}
         subtitle={heroData.subtitle}
         buttonText={heroData.buttonText}
         buttonLink={heroData.buttonLink}
