@@ -62,9 +62,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
         >
           <ServiceCard
             title="Consulting"
-            description="Delivering expert strategic guidance that helps organisations navigate complex business challenges,
-            offering innovative solutions and actionable insights that drive operational excellence and strategic
-            transformation."
+            description="Change how your organisation delivers. Our consultants work alongside your leaders and teams to deliver strategic initiatives, building your people's capability as they go."
             bgColor="bg-[#02374B]"
             href="/consulting"
             buttonText="See consulting services"
@@ -83,9 +81,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
         >
           <ServiceCard
             title="Academy"
-            description="Empowering professionals with cutting-edge skills and transformative learning experiences,
-            providing training courses that equip your teams with the dynamic capabilities needed to thrive
-            in rapidly evolving business landscapes."
+            description="Train your teams. Scrum, product management and agile leadership courses, taught by consultants who use these practices with clients."
             bgColor="bg-[#05668D]"
             href="/academy"
             buttonText="See upcoming courses"
@@ -104,9 +100,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
         >
           <ServiceCard
             title="Talent Matching"
-            description="Connecting organisations with exceptional professionals who can drive innovation, efficiency, and 
-            sustainable growth, ensuring that businesses are paired with top-tier agile talent perfectly aligned 
-            with their strategic objectives."
+            description="Hire a Scrum Master, Product Owner or Delivery Lead. Every candidate is screened by practising Agile consultants."
             bgColor="bg-[#A97240]"
             href="/talent-matching"
             buttonText="Find talent"
