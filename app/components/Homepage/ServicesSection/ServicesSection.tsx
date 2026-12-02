@@ -11,10 +11,10 @@ interface ServicesSectionProps {
 const ServicesSection: React.FC<ServicesSectionProps> = ({
   data = coCreatingData,
 }) => {
-  const { title, subtitle, statistics } = data;
+  const { title, subtitle } = data;
 
   return (
-    <section className="container py-6 sm:py-16 px-6 xl:px-0">
+    <section className="container pt-6 pb-6 sm:pt-8 sm:pb-16 px-6 xl:px-0">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-16">
         <div>
           <h2 className="text-7xl font-primary text-main text-center font-medium md:text-left leading-[61.1px] sm:text-9xl">
@@ -22,30 +22,9 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
           </h2>
         </div>
         <div>
-          <p className="mb-6 font-secondary text-2xl font-normal text-center md:text-left">
+          <p className="font-secondary text-2xl font-normal text-center md:text-left">
             {subtitle}
           </p>
-          <div className="flex justify-between gap-14 sm:gap-20">
-            {statistics.map((stat, index) => (
-              <div key={index} className="text-center md:text-left ">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.05,
-                  }}
-                  viewport={{ once: false, amount: 0.2 }}
-                  className="text-main font-primary text-8xl "
-                >
-                  {stat.value}
-                </motion.div>
-                <p className="text-accentMain font-secondary text-sm">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 

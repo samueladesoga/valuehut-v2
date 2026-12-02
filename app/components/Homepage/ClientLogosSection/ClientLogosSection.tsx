@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import type { ProofStat } from "@/data/shared/proofStats";
 
 interface Logo {
   url: string;
@@ -11,11 +12,12 @@ interface Logo {
 
 interface LogosDataProps {
   logos: Logo[];
+  stats?: ProofStat[];
 }
 
-const ClientLogosSection = ({ logos }: LogosDataProps) => {
+const ClientLogosSection = ({ logos, stats = [] }: LogosDataProps) => {
   return (
-    <div className="client-logos-container container flex flex-col justify-center items-center text-center p-6 py-16 font-secondary font-medium">
+    <div className="client-logos-container container flex flex-col justify-center items-center text-center p-6 pt-16 pb-6 sm:pb-8 font-secondary font-medium">
       <div className="flex justify-center">
         <p className="text-[16px] leading-[24px] flex justify-center w-60 font-semibold mb-6">
         We are proud to have worked with these clients.
@@ -73,6 +75,26 @@ const ClientLogosSection = ({ logos }: LogosDataProps) => {
           </motion.div>
         </div>
       </div>
+      {stats.length > 0 && (
+        <div className="flex justify-center gap-14 sm:gap-20 mt-12">
+          {stats.map((stat) => (
+            <motion.div
+              key={stat.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              viewport={{ once: false, amount: 0.2 }}
+            >
+              <div className="text-main font-primary text-8xl">
+                {stat.number}
+              </div>
+              <p className="text-accentMain font-secondary text-sm font-normal">
+                {stat.title}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
