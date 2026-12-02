@@ -167,8 +167,8 @@ const Footer: React.FC = () => {
               2014 - {currentYear} ValueHut Consulting Limited - All rights reserved.
             </p>
             <nav className=" w-full flex  gap-10 justify-between md:justify-end">
-              <Link href="#">Privacy Policy</Link>
-              <Link href="#">Terms & Conditions</Link>
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/terms-and-conditions">Terms & Conditions</Link>
             </nav>
           </div>
         </div>
