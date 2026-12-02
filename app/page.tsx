@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/Homepage/HeroSection/HeroSection";
 import ServicesSection from "@/components/Homepage/ServicesSection/ServicesSection";
-import OurMission from "@/components/Homepage/OurMission/OurMission";
 import HeroBanner from "@/components/Homepage/HeroBanner/HeroBanner";
 import ServicesOverview from "@/components/Homepage/ServicesOverview/ServicesOverview";
 import TalentMatchingCTA from "@/components/Homepage/TalentMatchingCTA/TalentMatchingCTA";
@@ -66,14 +65,13 @@ export default async function Home() {
       />
       <ClientLogosSectionWrapper />
       <ServicesSection />
-      <OurMission description="Enabling organisations to transform into a network of self-managing and interdependent teams." />
+      <ServicesOverview />
       <HeroBanner
         title="Academy"
         subtitle="An integral part of your organisation's transformational journey - explore our Agile Leadership, Product Management, Scrum Mastery and other courses; delivered by seasoned Consultants."
         btnText="See upcoming courses"
         btnLink="/academy"
       />
-      <ServicesOverview />
       <div className="py-6 sm:py-16">
         <TalentMatchingCTA />
       </div>
