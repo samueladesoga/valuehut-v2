@@ -26,8 +26,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   return (
     <div
       ref={divRef}
-      className={`${bgColor} ${className} p-5 sm:p-8 rounded-[20px] font-primary text-white shadow-md flex flex-col justify-between items-start`}
-      style={{ minHeight: "400px" }}
+      className={`${bgColor} ${className} p-5 sm:p-8 rounded-[20px] font-primary text-white shadow-md flex flex-col justify-between items-start md:min-h-[320px]`}
     >
       <div>
         <h3 className="text-3xl sm:text-6xl font-semibold mb-2  ">{title}</h3>
