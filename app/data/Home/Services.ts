@@ -24,7 +24,7 @@ export interface IServicesSection {
 export const coCreatingData: IServicesSection = {
   title: "Creating better ways of working and leading.",
   subtitle:
-    "We help organisations navigate through the complexities of modern product development.",
+    "We help organisations navigate the complexities of modern product development and transform into a network of self-managing, interdependent teams.",
   statistics: [
     {
       value: proofStats.collectiveExperience.number,

@@ -52,8 +52,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const navLinks = [
-    { label: "Academy", href: "/academy" },
     { label: "Consulting", href: "/consulting" },
+    { label: "Academy", href: "/academy" },
     { label: "Talent Matching", href: "/talent-matching" },
     { label: "About", href: "/about-us" },
     { label: "Blog", href: "/blog" },
