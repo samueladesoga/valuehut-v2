@@ -68,8 +68,8 @@ const TalentMatchingCTA: React.FC = () => {
         <div className="flex gap-2 items-center">
           <hr className="w-14 rotate-90 border-2 border-[#FBAC65]" />
           <p className="text-sm italic  w-full text-main font-normal">
-            Established product delivery teams often face challenges related to
-            adoption
+            Every candidate is screened by practising Agile consultants, not
+            keyword-matching recruiters.
           </p>
         </div>
         <Image src={GirlImage} alt="image" width={300} height={300} />
