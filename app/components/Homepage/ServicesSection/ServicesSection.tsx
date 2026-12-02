@@ -67,7 +67,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
             in rapidly evolving business landscapes."
             bgColor="bg-[#05668D]"
             href="/academy"
-            buttonText="Explore Courses"
+            buttonText="See upcoming courses"
           />
         </motion.div>
 
@@ -88,7 +88,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
             transformation."
             bgColor="bg-[#02374B]"
             href="/consulting"
-            buttonText="Read More"
+            buttonText="See consulting services"
           />
         </motion.div>
 
@@ -109,7 +109,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
             with their strategic objectives."
             bgColor="bg-[#A97240]"
             href="/talent-matching"
-            buttonText="Read More"
+            buttonText="Find talent"
           />
         </motion.div>
       </div>

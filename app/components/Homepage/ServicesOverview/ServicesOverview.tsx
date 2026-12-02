@@ -9,6 +9,22 @@ import Card from "@/components/Card/Card";
 import Blend from "@/blend.svg";
 import Questions from "@/question.svg";
 
+// Shared by the mobile and desktop versions of each card so the two can't
+// drift apart.
+const deliveryManagement = {
+  title: "Delivery Management",
+  description:
+    "Our consultants lead your organisation's delivery teams; enabling the organisation with capabilities required to build great products faster and better.",
+  icon: Questions,
+};
+
+const productDelivery = {
+  title: "Product Delivery",
+  description:
+    "Outsource the delivery of your product ideas to us; idea to minimum viable product in 3 months using Incremental and Iterative approaches.",
+  icon: Blend,
+};
+
 const ServicesOverview = () => {
   const router = useRouter();
 
@@ -21,33 +37,17 @@ const ServicesOverview = () => {
       <div className="max-w-[582px] mx-auto flex flex-col justify-center items-center gap-8 sm:gap-8">
         <SectionTitle title="Consulting Service" />
         <SectionPara para="Our consultants advise and drive meaningful change across your organisation; enabling the delivery of strategic initiatives while upskilling people in the process." />
-        <Button
-          bgColor="bg-fill-brand-secondary"
-          rounded="full"
-          size="medium"
-          onClick={navigateToConsulting}
-        >
-          Explore all services
-        </Button>
       </div>
-      <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-8 mt-5 sm:my-16">
+      <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-8 mt-5 sm:mt-16">
         <div className="md:hidden">
           <div className="bg-[#E5DFD9] rounded-lg">
-            <Card
-              title="Delivery Management"
-              description="Our consultants lead your organisation's delivery teams; enabling the organisation with capabilities required to build great products faster and better."
-              icon={Questions}
-            />
+            <Card {...deliveryManagement} />
           </div>
         </div>
 
         <div className="md:hidden">
           <div className="bg-[#A5E0E7] rounded-lg">
-            <Card
-              title="Product Delivery"
-              description="Outsource the delivery of your product ideas to us; idea to minimum viable product in 3 months using Incremental and Iterative approaches."
-              icon={Blend}
-            />
+            <Card {...productDelivery} />
           </div>
         </div>
 
@@ -58,11 +58,7 @@ const ServicesOverview = () => {
           transition={{ duration: 0.5 }}
           viewport={{ once: false, amount: 0.2 }}
         >
-          <Card
-            title="Delivery Management"
-            description="Our consultants lead your organisations delivery teams; building capabilities within your organisation enabling them in building great products."
-            icon={Questions}
-          />
+          <Card {...deliveryManagement} />
         </motion.div>
 
         <motion.div
@@ -72,12 +68,18 @@ const ServicesOverview = () => {
           transition={{ duration: 0.5 }}
           viewport={{ once: false, amount: 0.2 }}
         >
-          <Card
-            title="Product Delivery"
-            description="Outsource the delivery of your product ideas to us; idea to minimum viable product in 3 months using Incremental and Iterative approaches."
-            icon={Blend}
-          />
+          <Card {...productDelivery} />
         </motion.div>
+      </div>
+      <div className="flex justify-center mt-8 sm:mb-16">
+        <Button
+          bgColor="bg-fill-brand-secondary"
+          rounded="full"
+          size="medium"
+          onClick={navigateToConsulting}
+        >
+          See consulting services
+        </Button>
       </div>
     </section>
   );
