@@ -10,6 +10,7 @@ import BookACallCTA from "@/components/Homepage/BookACallCTA/BookACallCTA";
 import { heroData } from "./data/Home/HeroSection";
 import ClientLogosSectionWrapper from "@/components/Homepage/ClientLogosSectionWrapper/ClientLogosSectionWrapper";
 import { getAllArticles } from "./lib/api";
+import { proofStats } from "./data/shared/proofStats";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import { localBusinessSchemas, organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -63,7 +64,12 @@ export default async function Home() {
         showRating={heroData.showRating}
         backgroundImage={heroData.backgroundImage}
       />
-      <ClientLogosSectionWrapper />
+      <ClientLogosSectionWrapper
+        stats={[
+          proofStats.collectiveExperience,
+          proofStats.organisationsTransformed,
+        ]}
+      />
       <ServicesSection />
       <ServicesOverview />
       <HeroBanner

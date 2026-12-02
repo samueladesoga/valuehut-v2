@@ -33,7 +33,7 @@ const ServicesOverview = () => {
   };
 
   return (
-    <section className="max-w-[924px] px-6 xl:px-0 py-12 flex flex-col mx-auto gap-4">
+    <section className="max-w-[924px] px-6 xl:px-0 pt-12 pb-4 flex flex-col mx-auto gap-4">
       <div className="max-w-[582px] mx-auto flex flex-col justify-center items-center gap-8 sm:gap-8">
         <SectionTitle title="Consulting Service" />
         <SectionPara para="Our consultants advise and drive meaningful change across your organisation; enabling the delivery of strategic initiatives while upskilling people in the process." />
@@ -71,7 +71,7 @@ const ServicesOverview = () => {
           <Card {...productDelivery} />
         </motion.div>
       </div>
-      <div className="flex justify-center mt-8 sm:mb-16">
+      <div className="flex justify-center mt-8">
         <Button
           bgColor="bg-fill-brand-secondary"
           rounded="full"
