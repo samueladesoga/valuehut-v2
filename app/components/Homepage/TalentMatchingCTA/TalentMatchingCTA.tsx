@@ -59,7 +59,7 @@ const TalentMatchingCTA: React.FC = () => {
             className="mt-5 "
             onClick={() => router.push("/talent-matching")}
           >
-            Get started now
+            Find talent
           </Button>
         </motion.div>
       </div>
