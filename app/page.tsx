@@ -70,6 +70,7 @@ export default async function Home() {
       <HeroBanner
         title="Academy"
         subtitle="An integral part of your organisation's transformational journey - explore our Agile Leadership, Product Management, Scrum Mastery and other courses; delivered by seasoned Consultants."
+        btnLink="/academy"
       />
       <ServicesOverview />
       <div className="py-6 sm:py-16">
