@@ -38,18 +38,18 @@ const Footer: React.FC = () => {
                 <ul role="list" className="mt-6 space-y-4">
                   <li>
                     <Link
-                      href="/academy"
-                      className="text-accentsecondary text-sm font-normal font-secondary"
-                    >
-                      Academy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
                       href="/consulting"
                       className="text-accentsecondary text-sm font-normal font-secondary"
                     >
                       Consulting
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/academy"
+                      className="text-accentsecondary text-sm font-normal font-secondary"
+                    >
+                      Academy
                     </Link>
                   </li>
                   <li>

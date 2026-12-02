@@ -61,13 +61,13 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
           viewport={{ once: false, amount: 0.2 }}
         >
           <ServiceCard
-            title="Academy"
-            description="Empowering professionals with cutting-edge skills and transformative learning experiences, 
-            providing training courses that equip your teams with the dynamic capabilities needed to thrive 
-            in rapidly evolving business landscapes."
-            bgColor="bg-[#05668D]"
-            href="/academy"
-            buttonText="See upcoming courses"
+            title="Consulting"
+            description="Delivering expert strategic guidance that helps organisations navigate complex business challenges,
+            offering innovative solutions and actionable insights that drive operational excellence and strategic
+            transformation."
+            bgColor="bg-[#02374B]"
+            href="/consulting"
+            buttonText="See consulting services"
           />
         </motion.div>
 
@@ -82,13 +82,13 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
           viewport={{ once: false, amount: 0.2 }}
         >
           <ServiceCard
-            title="Consulting"
-            description="Delivering expert strategic guidance that helps organisations navigate complex business challenges, 
-            offering innovative solutions and actionable insights that drive operational excellence and strategic 
-            transformation."
-            bgColor="bg-[#02374B]"
-            href="/consulting"
-            buttonText="See consulting services"
+            title="Academy"
+            description="Empowering professionals with cutting-edge skills and transformative learning experiences,
+            providing training courses that equip your teams with the dynamic capabilities needed to thrive
+            in rapidly evolving business landscapes."
+            bgColor="bg-[#05668D]"
+            href="/academy"
+            buttonText="See upcoming courses"
           />
         </motion.div>
 
