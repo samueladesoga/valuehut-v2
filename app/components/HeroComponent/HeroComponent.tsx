@@ -14,6 +14,8 @@ interface HeroSectionProps {
   ratingDetails?: string;
   ratingLink?: string;
   ratingImage?: string;
+  /** Tailwind height classes for the hero; defaults to 600px. */
+  heightClass?: string;
 }
 
 const HeroComponent: React.FC<HeroSectionProps> = ({
@@ -28,6 +30,7 @@ const HeroComponent: React.FC<HeroSectionProps> = ({
   ratingDetails,
   ratingLink,
   ratingImage,
+  heightClass = "h-[600px]",
 }) => {
   return (
     <section className="w-full relative">
@@ -38,7 +41,7 @@ const HeroComponent: React.FC<HeroSectionProps> = ({
         alt=""
         priority
       />
-      <div className="bg-gradient-custom relative z-1 h-[600px] flex flex-end">
+      <div className={`bg-gradient-custom relative z-1 ${heightClass} flex flex-end`}>
         <div className="flex items-end justify-between container px-4 pb-20 xl:px-0 overflow-x-hidden">
           <div className="flex items-start flex-col gap-4 space-y-3 bottom-10 w-full md:w-1/2">
             {pill && (

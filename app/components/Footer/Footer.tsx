@@ -73,6 +73,11 @@ const Footer: React.FC = () => {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/scrum-day-nigeria" className="text-accentsecondary text-sm font-normal font-secondary">
+                      Scrum Day Nigeria
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/blog" className="text-accentsecondary text-sm font-normal font-secondary">
                       Blog
                     </Link>

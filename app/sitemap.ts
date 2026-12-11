@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/consulting`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/talent-matching`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/about-us`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/scrum-day-nigeria`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/faqs`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/contact-us`, changeFrequency: "yearly", priority: 0.7 },
