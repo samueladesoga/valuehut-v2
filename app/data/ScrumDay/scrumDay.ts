@@ -1,4 +1,4 @@
-// Content for /scrum-day-nigeria. This page is about ValueHut's role in
+// Content for /scrum-day-nigeria. This page is about ValueHut Consulting's role in
 // Scrum Day Nigeria and its impact; tickets, speakers and the programme live
 // on the official event site, which every event link points to.
 
@@ -11,7 +11,7 @@ export const heroData = {
   pill: "Our community work · Scrum Day Nigeria",
   title: "Helping African teams build better products, together",
   subtitle:
-    "Since 2025, ValueHut has convened Scrum Day Nigeria, a yearly practitioner-led conference where engineering, product and agile leaders share what is really working in African organisations.",
+    "Since 2025, ValueHut Consulting has convened Scrum Day Nigeria, a yearly practitioner-led conference where engineering, product and agile leaders share what is really working in African organisations.",
   buttonText: "Visit scrumday.ng ↗",
   buttonLink: SCRUM_DAY_SITE,
   backgroundImage: "/images/scrum-day/hero-ballroom.jpg",
@@ -22,7 +22,7 @@ export const whyWeStarted = {
   title: "Africa has stories about better ways of working. Too few get told.",
   paragraphs: [
     "Agile methods have existed for decades, but case studies from our continent remain limited. Many African organisations still work in rigid structures that slow delivery down.",
-    "Scrum Day Nigeria gives practitioners a stage to share how their teams deliver, and gives leaders a room to learn from peers facing the same market. It is an event supported by Scrum.org, convened by Sam Adesoga, Professional Scrum Trainer and Managing Partner at ValueHut.",
+    "Scrum Day Nigeria gives practitioners a stage to share how their teams deliver, and gives leaders a room to learn from peers facing the same market. It is an event supported by Scrum.org, convened by Sam Adesoga, Professional Scrum Trainer and Managing Partner at ValueHut Consulting.",
   ],
 };
 
