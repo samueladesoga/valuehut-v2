@@ -30,18 +30,19 @@ function AboutUs() {
           transition={{ duration: 0.5, delay: 0.1 }}
           viewport={{ once: false, amount: 0.2 }}
         >
-          <div className="font-secondary font-normal text-main text-base sm:text-xl text-left px-4 xl:px-0">
-            An Agile Management Consultancy that believes teamwork is the ultimate competitive advantage for organisations
-            building better products and services with happier teams.
-            Also, we are the organiser of the{" "}
-            <Link
-              href="https://scrumdaynigeria.org"
-              target="_blank"
-              className="underline hover:text-blue-500"
-            >
-              Scrum Day Nigeria
-            </Link>
-            , a yearly conference for organisation design experts, agile practitioners, product leaders and business leaders to share insights on how to build high-performing teams and organisations.
+          <div className="font-secondary font-normal text-main text-base sm:text-xl text-left px-4 xl:px-0 flex flex-col gap-4">
+            <p>
+              We are an Agile Management Consultancy. We believe teamwork is the greatest competitive advantage an
+              organisation has, so we help organisations build better products and services with happier,
+              high-performing teams.
+            </p>
+            <p>
+              We also convene Scrum Day Nigeria, a yearly conference in Lagos where agile practitioners, product
+              leaders and business leaders share what is really working in African organisations.{" "}
+              <Link href="/scrum-day-nigeria" className="underline underline-offset-2 hover:text-blue-500">
+                Read more about Scrum Day Nigeria
+              </Link>
+            </p>
           </div>
         </motion.div>
       </div>

@@ -5,14 +5,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Us | London & Lagos",
   description:
-    "Learn about ValueHut Consulting, an Agile Management Consultancy serving organisations in London and Lagos. We also organise Scrum Day Nigeria.",
+    "Learn about ValueHut Consulting, an Agile Management Consultancy serving organisations in London and Lagos. We also convene Scrum Day Nigeria.",
   alternates: {
     canonical: "https://www.valuehut.co/about-us",
   },
   openGraph: {
     title: "About Us | ValueHut Consulting | London & Lagos",
     description:
-      "Discover ValueHut Consulting, an Agile Management Consultancy serving organisations in London and Lagos. Organiser of Scrum Day Nigeria.",
+      "Discover ValueHut Consulting, an Agile Management Consultancy serving organisations in London and Lagos. Convener of Scrum Day Nigeria.",
     url: "https://www.valuehut.co/about-us",
     images: [
       {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Us | ValueHut Consulting | London & Lagos",
     description:
-      "Discover ValueHut Consulting, an Agile Management Consultancy serving organisations in London and Lagos. Organiser of Scrum Day Nigeria.",
+      "Discover ValueHut Consulting, an Agile Management Consultancy serving organisations in London and Lagos. Convener of Scrum Day Nigeria.",
     images: ["/images/about-us.png"],
   },
 };
