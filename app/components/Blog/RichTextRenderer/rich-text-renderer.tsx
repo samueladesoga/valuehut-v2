@@ -3,6 +3,12 @@ import Image from "next/image";
 import { BLOCKS, INLINES, MARKS, Document } from "@contentful/rich-text-types";
 import { Options } from "@contentful/rich-text-react-renderer";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function plainText(node: any): string {
+  if (node?.nodeType === "text") return node.value ?? "";
+  return (node?.content ?? []).map(plainText).join("");
+}
+
 export type EmbeddedAsset = { id: string; url: string; title: string };
 
 export function buildRenderOptions(
@@ -132,26 +138,46 @@ export function buildRenderOptions(
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           (cell: any) => cell.nodeType === BLOCKS.TABLE_HEADER_CELL
         );
+        const headerLabels: string[] = hasHeaderRow
+          ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            firstRow.content.map((cell: any) => plainText(cell).trim())
+          : [];
         const rows = React.Children.toArray(children);
 
+        // On mobile each body row is shown as a stacked card, so every cell
+        // carries its column header as a data-label that CSS prints above it.
+        const bodyRows = (hasHeaderRow ? rows.slice(1) : rows).map((row) => {
+          if (!React.isValidElement<{ children?: React.ReactNode }>(row)) {
+            return row;
+          }
+          const cells = React.Children.toArray(row.props.children).map(
+            (cell, i) =>
+              React.isValidElement(cell) && headerLabels[i]
+                ? React.cloneElement(
+                    cell as React.ReactElement<Record<string, unknown>>,
+                    { "data-label": headerLabels[i] }
+                  )
+                : cell
+          );
+          return React.cloneElement(row, undefined, cells);
+        });
+
         return (
-          <div className="overflow-x-auto my-8 rounded-lg border border-[#555555]/20">
-            <table className="w-full border-collapse text-sm sm:text-base font-secondary text-main">
-              {hasHeaderRow ? (
-                <>
-                  <thead>{rows[0]}</thead>
-                  <tbody>{rows.slice(1)}</tbody>
-                </>
-              ) : (
-                <tbody>{rows}</tbody>
+          <div className="my-8 sm:overflow-x-auto sm:rounded-lg sm:border sm:border-[#555555]/20">
+            <table className="block sm:table w-full border-collapse text-sm sm:text-base font-secondary text-main">
+              {hasHeaderRow && (
+                <thead className="hidden sm:table-header-group">{rows[0]}</thead>
               )}
+              <tbody className="flex flex-col gap-4 sm:table-row-group">
+                {bodyRows}
+              </tbody>
             </table>
           </div>
         );
       },
 
       [BLOCKS.TABLE_ROW]: (_node, children: React.ReactNode) => (
-        <tr className="border-b border-[#555555]/20 even:bg-white">
+        <tr className="block rounded-lg border border-[#555555]/20 bg-white sm:table-row sm:rounded-none sm:border-0 sm:border-b sm:bg-transparent sm:even:bg-white">
           {children}
         </tr>
       ),
@@ -163,7 +189,18 @@ export function buildRenderOptions(
       ),
 
       [BLOCKS.TABLE_CELL]: (_node, children: React.ReactNode) => (
-        <td className="px-3 py-3 sm:px-4 text-main [&>p]:mb-0">{children}</td>
+        <td
+          className={[
+            "block sm:table-cell px-4 py-3 sm:px-4 text-main [&>p]:mb-0",
+            // Mobile card: divider between fields, first field emphasised
+            "border-b border-[#555555]/10 last:border-b-0 sm:border-b-0",
+            "first:bg-[#032432]/5 first:font-semibold first:rounded-t-lg sm:first:bg-transparent sm:first:font-normal sm:first:rounded-none",
+            // Mobile card: column header printed above the value
+            "before:content-[attr(data-label)] before:block before:mb-1 before:text-xs before:font-semibold before:uppercase before:tracking-wide before:text-secondary sm:before:content-none",
+          ].join(" ")}
+        >
+          {children}
+        </td>
       ),
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
