@@ -34,14 +34,14 @@ const ConsultancyServiceItem: React.FC<ConsultancyServiceItemProps> = ({
       if (!item) return;
       const top = item.getBoundingClientRect().top;
       const navOffset = parseFloat(getComputedStyle(item).scrollMarginTop) || 0;
-      // The content grows over the max-height transition, so use its full height.
+      // The content grows over the open transition, so use its full height.
       const growth =
         (contentRef.current?.scrollHeight ?? 0) -
         (contentRef.current?.clientHeight ?? 0);
       const bottom = item.getBoundingClientRect().bottom + growth;
       if (top < navOffset || bottom > window.innerHeight) {
         const reduceMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
+          "(prefers-reduced-motion: reduce)",
         ).matches;
         item.scrollIntoView({
           block: "start",
@@ -73,34 +73,38 @@ const ConsultancyServiceItem: React.FC<ConsultancyServiceItemProps> = ({
       </button>
 
       <div
-        ref={contentRef}
-        className={`overflow-hidden transition-all duration-1000 ease-in-out ${
-          isOpen ? "max-h-[1000px]" : "max-h-0"
+        className={`grid transition-[grid-template-rows] duration-700 ease-in-out ${
+          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
-        {isOpen && (
-          <div className="px-4 sm:px-6 pb-4 sm:pb-6">
-            <p className="text-sm sm:text-base font-secondary mb-4">
-              {description}
-            </p>
-            <div className="mt-4">
-              <h4 className="text-sm sm:text-base font-semibold mb-2 font-secondary">
-                Our consultants will assist you with:
-              </h4>
-              <ul className="space-y-2">
-                {points.map((point, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-2 text-xs sm:text-sm font-secondary"
-                  >
-                    <ChevronRight className="w-4 h-4 mt-1" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
+        <div ref={contentRef} className="min-h-0 overflow-hidden">
+          {isOpen && (
+            <div className="px-4 sm:px-6 pb-4 sm:pb-6">
+              <p className="text-sm sm:text-base font-secondary mb-4">
+                {description}
+              </p>
+              <div className="mt-4">
+                <h4 className="text-sm sm:text-base font-semibold mb-2 font-secondary">
+                  Our consultants will assist you with:
+                </h4>
+                <ul className="space-y-2">
+                  {points.map((point, index) => (
+                    <li
+                      key={index}
+                      className="flex items-start gap-2 text-xs sm:text-sm leading-5 font-secondary"
+                    >
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="w-4 h-4 mt-0.5 flex-shrink-0"
+                      />
+                      <span className="min-w-0">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
