@@ -1,8 +1,8 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import CourseCard from "@/components/CourseCard/CourseCard";
 
 interface CourseFilterProps {
@@ -11,10 +11,9 @@ interface CourseFilterProps {
 
 const CourseFilter: React.FC<CourseFilterProps> = ({ courses }) => {
   const searchParams = useSearchParams();
-  const router = useRouter();
 
-  const initialFilter = searchParams.get("filter") || "all";
-  const [filter, setFilter] = useState(initialFilter);
+  // The URL is the single source of truth for the filter.
+  const filter = searchParams.get("filter") || "all";
   const [isOpen, setIsOpen] = useState(false);
 
   const options = [
@@ -24,21 +23,16 @@ const CourseFilter: React.FC<CourseFilterProps> = ({ courses }) => {
     { value: "scrum", label: "Scrum" },
   ];
 
-  useEffect(() => {
-    setFilter(searchParams.get("filter") || "all");
-  }, [searchParams]);
-
   const filteredCourses =
     filter === "all"
       ? courses
       : courses.filter(
-          (course) => course.level.toLowerCase() === filter.toLowerCase()
+          (course) => course.level.toLowerCase() === filter.toLowerCase(),
         );
 
   const toggleDropdown = () => setIsOpen((prev) => !prev);
 
   const handleFilterChange = (option: { value: string }) => {
-    setFilter(option.value);
     setIsOpen(false);
 
     const params = new URLSearchParams(searchParams.toString());
@@ -48,7 +42,14 @@ const CourseFilter: React.FC<CourseFilterProps> = ({ courses }) => {
       params.set("filter", option.value);
     }
 
-    router.push(`/academy?${params.toString()}`);
+    // Next.js keeps useSearchParams in step with pushState, so the list updates
+    // straight away without a round trip to the server, and Back still works.
+    const query = params.toString();
+    window.history.pushState(
+      null,
+      "",
+      query ? `/academy?${query}` : "/academy",
+    );
   };
 
   return (

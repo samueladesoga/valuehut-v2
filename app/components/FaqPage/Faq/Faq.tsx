@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import PlusIcon from "@/icons/plus.svg";
@@ -23,23 +23,31 @@ interface FAQProps {
   headingLevel?: "h1" | "h2";
 }
 
+// Match nested routes too, so course pages (/academy/...) open on the Academy questions.
+const categoryForPath = (pathname: string) =>
+  pathname.startsWith("/academy")
+    ? "Academy"
+    : pathname.startsWith("/talent-matching")
+      ? "Talent Matching"
+      : "ValueHut";
+
 const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
   const Heading = headingLevel;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>("");
-
   const categories = Array.from(new Set(faqs.map((faq) => faq.category)));
 
   const pathname = usePathname();
-  useEffect(() => {
-    // Match nested routes too, so course pages (/academy/...) open on the Academy questions.
-    const category = pathname.startsWith("/academy")
-      ? "Academy"
-      : pathname.startsWith("/talent-matching")
-        ? "Talent Matching"
-        : "ValueHut";
-    setActiveCategory(category);
-  }, [pathname]);
+  // A category the visitor picked, remembered only for the page they picked it on.
+  const [picked, setPicked] = useState<{
+    pathname: string;
+    category: string;
+  } | null>(null);
+  const activeCategory =
+    picked && picked.pathname === pathname
+      ? picked.category
+      : categoryForPath(pathname);
+  const setActiveCategory = (category: string) =>
+    setPicked({ pathname, category });
 
   const toggleFAQ = (index: number): void => {
     if (openIndex === index) {
