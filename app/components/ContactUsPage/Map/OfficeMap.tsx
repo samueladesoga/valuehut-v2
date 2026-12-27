@@ -16,8 +16,10 @@ export const OfficeMap: React.FC = () => {
         {addressData.map((office) => (
           <button
             key={office.state}
+            type="button"
+            aria-pressed={activeOffice === office.state}
             onClick={() => setActiveOffice(office.state)}
-            className={`py-2 px-4 rounded-full ${
+            className={`py-2 px-4 rounded-full transition-colors hover:bg-gray-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:ring-offset-2 ${
               activeOffice === office.state
                 ? "bg-gray-800 text-white"
                 : "bg-transparent text-gray-800 border border-black"
@@ -31,6 +33,7 @@ export const OfficeMap: React.FC = () => {
       <div className="relative w-full overflow-hidden px-1 lg:h-[500px] h-[370px] sm:h-[361px]">
         {activeMap ? (
           <iframe
+            title={`Map showing the ValueHut ${activeOffice}`}
             src={activeMap}
             width="100%"
             height="100%"

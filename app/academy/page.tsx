@@ -107,7 +107,7 @@ export default async function Home() {
         </div>
         <TrainingPartners />
       </div>
-      <Suspense fallback={<div>Loading courses...</div>}>
+      <Suspense fallback={<div>Loading courses…</div>}>
         <CourseFilter courses={processedCourses} />
       </Suspense>
 

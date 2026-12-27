@@ -21,7 +21,7 @@ export default function HireProfessionals() {
               duration: 0.5,
               delay: 0,
             }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <HireCard
               title={"Hire Quickly"}
@@ -40,7 +40,7 @@ export default function HireProfessionals() {
               duration: 0.5,
               delay: 0.05,
             }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <HireCard
               title={"Top candidates"}
@@ -59,7 +59,7 @@ export default function HireProfessionals() {
               duration: 0.5,
               delay: 0.1,
             }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <HireCard
               title={"Leading the Future"}

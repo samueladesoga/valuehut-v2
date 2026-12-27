@@ -1,9 +1,8 @@
 "use client";
 import Image from "next/image";
 import React from "react";
-import Button from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { sendGTMEvent } from '@next/third-parties/google'
 
 interface BookACallCTAProps {
@@ -35,10 +34,10 @@ const BookACallCTA: React.FC<BookACallCTAProps> = ({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <Link target="_blank" href={url || ""}>
-            <Button
+          <ButtonLink
+              href={url || ""} external
               onClick={() => sendGTMEvent({ event: 'buttonClicked', value: 'calendly' })}
               bgColor="bg-[#032432]"
               textColor="text-white"
@@ -46,8 +45,7 @@ const BookACallCTA: React.FC<BookACallCTAProps> = ({
               className="font-secondary h-auto px-6 py-3 text-main text-sm font-medium "
             >
               {buttonText}
-            </Button>
-          </Link>
+            </ButtonLink>
         </motion.div>
       </div>
       <div className="flex-shrink-0 w-[307px] h-auto mb-0 sm:mb-6">

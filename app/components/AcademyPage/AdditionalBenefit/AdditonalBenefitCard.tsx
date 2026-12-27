@@ -16,7 +16,7 @@ export const AdditionalBenefitCard = ({ text, index }: IAdditionalBenefit) => {
     <div className="w-full sm:w-1/2 h-[328px] sm:h-[328px] bg-white rounded-[20px] p-4 sm:p-8 flex flex-col justify-between">
       <Image
         src={icon}
-        alt="icon"
+        alt=""
         width={50}
         height={50}
         className="bg-contain"

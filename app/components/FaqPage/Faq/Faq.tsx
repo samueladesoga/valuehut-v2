@@ -7,8 +7,7 @@ import PlusIcon from "@/icons/plus.svg";
 import CircleMinusIcon from "@/icons/remove-circle.svg";
 import Mail from "@/icons/mail.svg";
 import Mentor from "@/icons/mentor.svg";
-import Button from "@/components/Button/Button";
-import { useRouter } from "next/navigation";
+import { ButtonLink } from "@/components/Button/Button";
 import Link from "next/link";
 
 interface FAQItem {
@@ -33,7 +32,9 @@ const categoryForPath = (pathname: string) =>
 
 const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
   const Heading = headingLevel;
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Keyed by question, not list position, so switching category can't open a
+  // different question that happens to sit at the same index.
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
   const categories = Array.from(new Set(faqs.map((faq) => faq.category)));
 
   const pathname = usePathname();
@@ -49,18 +50,8 @@ const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
   const setActiveCategory = (category: string) =>
     setPicked({ pathname, category });
 
-  const toggleFAQ = (index: number): void => {
-    if (openIndex === index) {
-      setOpenIndex(null);
-    } else {
-      setOpenIndex(index);
-    }
-  };
-
-  const router = useRouter();
-
-  const navigateToContactUs = () => {
-    router.push("/contact-us");
+  const toggleFAQ = (question: string): void => {
+    setOpenQuestion((current) => (current === question ? null : question));
   };
 
   return (
@@ -75,30 +66,32 @@ const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
               You got more to ask?
             </p>
 
-            <Button
+            <ButtonLink
+              href="/contact-us"
               rounded="full"
               size="small"
               bgColor="bg-fill-brand-secondary"
-              className=" text-main px-6 py-3 hidden sm:block"
-              onClick={navigateToContactUs}
+              className=" text-main px-6 py-3 hidden sm:flex"
             >
               Let&apos;s connect
-            </Button>
+            </ButtonLink>
           </div>
           <div className="hidden lg:flex justify-between">
             <div className="flex gap-2 justify-start items-start">
-              <Image src={Mail} alt="Mail" width={32} height={32} />
+              <Image src={Mail} alt="" width={32} height={32} />
               <div>
                 <h2 className="text-lg font-medium font-secondary text-[#161A1D]">
                   Email contact
                 </h2>
                 <p className="text-sm text-main font-secondary ">
-                  info@valuehut.co
+                  <a href="mailto:info@valuehut.co" className="hover:underline underline-offset-4">
+                    info@valuehut.co
+                  </a>
                 </p>
               </div>
             </div>
             <div className="flex gap-2 justify-start items-start">
-              <Image src={Mentor} alt="Mentor" width={32} height={32} />
+              <Image src={Mentor} alt="" width={32} height={32} />
               <div>
                 <h2 className="text-lg font-medium font-secondary text-[#161A1D]">
                   Book a consultation
@@ -109,6 +102,8 @@ const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
                       "https://calendly.com/samueladesoga/valuehut-consulting"
                     }
                     target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline underline-offset-4"
                   >
                     Open Calendly
                   </Link>
@@ -122,8 +117,10 @@ const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
             {categories.map((category) => (
               <button
                 key={category}
+                type="button"
+                aria-pressed={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-3 py-1 rounded-full text-sm font-medium font-secondary transition-colors ${
+                className={`px-3 py-1 rounded-full text-sm font-medium font-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:ring-offset-2 ${
                   activeCategory === category
                     ? "bg-fill-neutral-strong text-white"
                     : "bg-[#03243212] text-main"
@@ -136,46 +133,55 @@ const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
           <dl className="flex flex-col gap-[14px]">
             {faqs
               .filter((faq) => faq.category === activeCategory)
-              .map((faq, index) => (
+              .map((faq, index) => {
+                const isOpen = openQuestion === faq.question;
+                const answerId = `faq-answer-${index}`;
+                return (
                 <div
                   key={faq.question}
-                  className={`max-w-[576px] p-6 rounded-xl transition-all duration-500 ease-in-out  ${
-                    openIndex === index
+                  className={`max-w-[576px] p-6 rounded-xl transition-[background-color,border-color] duration-500 ease-in-out  ${
+                    isOpen
                       ? "bg-white border-[#3167B0] border"
                       : "sm:bg-[#F5F5F5] border border-transparent"
                   }`}
                 >
                   <dt>
                     <button
-                      onClick={() => toggleFAQ(index)}
-                      className="group flex w-full items-start justify-between text-left"
+                      type="button"
+                      onClick={() => toggleFAQ(faq.question)}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      className="group flex w-full items-start justify-between text-left rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:ring-offset-4"
                     >
                       <span className="text-base sm:text-xl font-secondary w-[90%] text-main font-semibold">
                         {faq.question}
                       </span>
-                      <span className="flex items-center">
-                        {openIndex === index ? (
+                      <span className="flex items-center" aria-hidden="true">
+                        {isOpen ? (
                           <Image
                             src={CircleMinusIcon}
                             width={24}
                             height={24}
-                            alt="icon"
+                            alt=""
                           />
                         ) : (
                           <Image
                             src={PlusIcon}
                             width={24}
                             height={24}
-                            alt="icon"
+                            alt=""
                           />
                         )}
                       </span>
                     </button>
                   </dt>
 
+                  {/* Collapsed answers are inert so screen readers and Tab skip them. */}
                   <dd
-                    className={`mt-2 pr-18 transition-all duration-500 ease-in-out overflow-hidden ${
-                      openIndex === index
+                    id={answerId}
+                    inert={!isOpen}
+                    className={`mt-2 pr-18 transition-[max-height,opacity] duration-500 ease-in-out overflow-hidden ${
+                      isOpen
                         ? "max-h-[1000px] opacity-100"
                         : "max-h-0 opacity-0"
                     }`}
@@ -185,7 +191,8 @@ const FAQ: React.FC<FAQProps> = ({ faqs, headingLevel = "h2" }) => {
                     </p>
                   </dd>
                 </div>
-              ))}
+                );
+              })}
           </dl>
         </div>
       </div>

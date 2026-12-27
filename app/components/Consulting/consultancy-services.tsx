@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import { services } from "../../data/Consulting/services";
 import ConsultancyServiceItem from "../Consulting/ConsultancyServiceItem";
-import Button from "../Button/Button";
-import Link from "next/link";
+import { ButtonLink } from "../Button/Button";
 
 const getBackgroundColor = (index: number) => {
   const colors = [
@@ -31,20 +30,15 @@ export default function ConsultancyServices() {
           <p className="text-xl mb-2 font-medium font-secondary">
             Want to know more?
           </p>
-          <Link
-            href="https://calendly.com/samueladesoga/valuehut-consulting"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
+          <ButtonLink
+              href="https://calendly.com/samueladesoga/valuehut-consulting" external
               bgColor="bg-fill-brand-secondary"
               size="medium"
               rounded="full"
               className=" !text-sm"
             >
               Book a consultation
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       </div>
 

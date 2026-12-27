@@ -30,7 +30,7 @@ const AttendeesStepper: React.FC<AttendeesStepperProps> = ({
   };
 
   const buttonClass =
-    "w-11 h-11 flex items-center justify-center rounded-lg border border-[#BFBFBF] bg-white text-xl font-semibold text-main hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#05668D]";
+    "w-11 h-11 flex items-center justify-center rounded-lg border border-[#BFBFBF] bg-white text-xl font-semibold text-main hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]";
 
   return (
     <div className="flex flex-col gap-2">
@@ -64,7 +64,7 @@ const AttendeesStepper: React.FC<AttendeesStepperProps> = ({
               if (!Number.isNaN(parsed)) onChange(clamp(parsed));
             }}
             onBlur={(e) => commit(e.target.value)}
-            className="w-16 h-11 text-center rounded-lg border border-[#BFBFBF] font-secondary text-lg font-semibold text-main focus:outline-none focus:ring-2 focus:ring-[#05668D] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            className="w-16 h-11 text-center rounded-lg border border-[#BFBFBF] font-secondary text-lg font-semibold text-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             aria-describedby="attendees-hint"
           />
           <button

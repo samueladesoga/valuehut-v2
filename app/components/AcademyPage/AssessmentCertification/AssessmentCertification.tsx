@@ -22,7 +22,7 @@ function AssessmentCertification({ content }: AssessmentCertificationProps) {
               src="/images/certification.png"
               width={282}
               height={282}
-              alt="image"
+              alt=""
               className="object-cover"
             />
           </div>

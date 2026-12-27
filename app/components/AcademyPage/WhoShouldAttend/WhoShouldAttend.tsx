@@ -36,7 +36,7 @@ const WhoShouldAttend = ({ WhoShouldAttendData }: WhoShouldAttendProps) => {
                     duration: 0.5,
                     delay: index * 0.05,
                   }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.2 }}
                 >
                   <HiringCard
                     bgColor={bgColors[index % bgColors.length]}

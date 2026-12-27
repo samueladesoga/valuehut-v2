@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
 import { SolidNavbarProvider } from "./components/Navbar/SolidNavbar";
 import logoY from "../public/logos/v2-dark.svg";
 import logoX from "../public/logos/v2-light.svg";
 import Footer from "./components/Footer/Footer";
+import MotionProvider from "./components/MotionProvider/MotionProvider";
 import Menu from "../public/images/menu.png";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GoogleTagManager } from '@next/third-parties/google'
@@ -46,6 +47,12 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  // Matches --background so the browser chrome blends with the page.
+  themeColor: "#f5f5f5",
+  colorScheme: "light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -72,11 +79,21 @@ export default function RootLayout({
         ></script>
       </head>
       <body>
-        <SolidNavbarProvider>
-          <Navbar logoX={logoX} logoY={logoY} menu={Menu} navLinks={navLinks} />
-          {children}
-          <Footer />
-        </SolidNavbarProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-secondary focus:text-sm focus:font-medium focus:text-main focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#05668D]"
+        >
+          Skip to main content
+        </a>
+        <MotionProvider>
+          <SolidNavbarProvider>
+            <Navbar logoX={logoX} logoY={logoY} menu={Menu} navLinks={navLinks} />
+            <main id="main-content" tabIndex={-1} className="focus:outline-none">
+              {children}
+            </main>
+            <Footer />
+          </SolidNavbarProvider>
+        </MotionProvider>
       </body>
       <GoogleAnalytics gaId="G-MS8JT45FG9" />
     </html>

@@ -2,11 +2,10 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Button from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import Image from "next/image";
 import GirlImage from "@/images/BookACallCTA-image.png";
 import { ChevronRight } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 interface CTAHeadingProps {
   text: string;
@@ -20,7 +19,6 @@ interface CTASubheadingProps {
 }
 
 const TalentMatchingCTA: React.FC = () => {
-  const router = useRouter();
 
   return (
     <section className="bg-fill-neutral-strong container flex flex-col md:flex-row xl:rounded-[30px] items-center p-9 sm:p-20 pt-20 pb-10 justify-between relative space-y-8 lg:space-y-0 lg:space-x-8">
@@ -49,18 +47,18 @@ const TalentMatchingCTA: React.FC = () => {
             duration: 0.5,
             delay: 0.1,
           }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <Button
+          <ButtonLink
+            href="/talent-matching"
             bgColor="bg-fill-brand-secondary"
             size="medium"
             icon={<ChevronRight />}
             rounded="full"
             className="mt-5 "
-            onClick={() => router.push("/talent-matching")}
           >
             Find talent
-          </Button>
+          </ButtonLink>
         </motion.div>
       </div>
 
@@ -72,7 +70,7 @@ const TalentMatchingCTA: React.FC = () => {
             keyword-matching recruiters.
           </p>
         </div>
-        <Image src={GirlImage} alt="image" width={300} height={300} />
+        <Image src={GirlImage} alt="" width={300} height={300} />
       </div>
     </section>
   );

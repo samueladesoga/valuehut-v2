@@ -55,7 +55,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           ref={buttonRef}
           type="button"
           onClick={onAction}
-          className="w-full rounded-xl bg-fill-brand-secondary text-main py-4 text-lg font-medium hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#05668D] focus:ring-offset-2"
+          className="w-full rounded-xl bg-fill-brand-secondary text-main py-4 text-lg font-medium hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:ring-offset-2"
         >
           {actionLabel}
         </button>

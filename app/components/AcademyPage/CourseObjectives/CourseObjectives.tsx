@@ -10,7 +10,7 @@ function CourseObjectives({ text }: IObjectives) {
           src="/greater.svg"
           width={24}
           height={24}
-          alt="icon"
+          alt=""
           className="w-full h-full object-contain"
         />
       </div>
