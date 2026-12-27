@@ -13,7 +13,7 @@ function Card({ title, description, icon }: CardProps) {
     <div
       className={`max-w-[400px] h-[350px] sm:h-[500px] flex flex-col justify-between items-start p-8`}
     >
-      {icon && <Image src={icon} height={50} width={50} alt="image" />}
+      {icon && <Image src={icon} height={50} width={50} alt="" />}
       <div className="">
         <h3 className="text-6xl font-medium font-secondary">{title}</h3>
         <p className="text-lg font-normal">{description}</p>

@@ -1,45 +1,33 @@
+const ordinalRules = new Intl.PluralRules("en-US", { type: "ordinal" });
+const ordinalSuffix: Record<string, string> = { one: "st", two: "nd", few: "rd", other: "th" };
+
+/** e.g. "March 5th, 2026" (UTC). */
 export function convertDateLong(dateString: string | number | Date): string {
   const date = new Date(dateString);
   if (isNaN(date.getTime())) return "Date unavailable";
 
-  const day = date.getUTCDate();
-  const year = date.getUTCFullYear();
-  const monthNames = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
-  ];
-  const month = monthNames[date.getUTCMonth()];
-  const suffix =
-    day === 1 || day === 21 || day === 31 ? "st"
-    : day === 2 || day === 22 ? "nd"
-    : day === 3 || day === 23 ? "rd"
-    : "th";
-  return `${month} ${day}${suffix}, ${year}`;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const day = Number(get("day"));
+  return `${get("month")} ${day}${ordinalSuffix[ordinalRules.select(day)]}, ${get("year")}`;
 }
 
+/** e.g. "05 Mar 26" (UTC). */
 export function convertDate(dateString: string | number | Date) {
   const date = new Date(dateString);
+  if (isNaN(date.getTime())) return "Date unavailable";
 
-  const monthNames = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
-
-  const day = date.getUTCDate();
-  const month = monthNames[date.getUTCMonth()];
-  const year = date.getUTCFullYear().toString().slice(-2);
-
-  return `${day.toString().padStart(2, "0")} ${month} ${year}`;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "2-digit",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 export function getMonthAndDay(dateInput: string | Date, timeZone: string): string {
@@ -89,38 +77,52 @@ function parseDate(date: string, timeZone: string, referenceDate?: string): Date
   return isNaN(parsed.getTime()) ? null : parsed;
 };
 
+// Calendar day of a date in the class's own time zone, so the result is the
+// same on the server and in every visitor's browser (no hydration mismatch).
+function dayKey(date: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone,
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return { year: get("year"), month: `${get("year")}-${get("month")}`, day: `${get("year")}-${get("month")}-${get("day")}` };
+}
+
 export function getDisplayDate(startDate: string, endDate: string, timeZone: string): string {
   const start = parseDate(startDate, timeZone);
   const end = parseDate(endDate, timeZone);
 
   if (!start) return "Date Unavailable";
 
-  const sameDay =
-    end &&
-    start.getFullYear() === end.getFullYear() &&
-    start.getMonth() === end.getMonth() &&
-    start.getDate() === end.getDate();
+  const s = dayKey(start, timeZone);
+  const e = end ? dayKey(end, timeZone) : null;
 
-  if (sameDay || !end) {
-    return start.toLocaleDateString("en-GB", {
+  if (!end || !e || s.day === e.day) {
+    return new Intl.DateTimeFormat("en-GB", {
       month: "short",
       day: "numeric",
       year: "numeric",
-      timeZone: timeZone,
-    });
+      timeZone,
+    }).format(start);
   }
 
-  const sameMonth = start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
-  const sameYear = start.getFullYear() === end.getFullYear();
+  const sameMonth = s.month === e.month;
+  const sameYear = s.year === e.year;
 
-  const formattedStart = start.toLocaleDateString("en-GB", {
+  const formattedStart = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: sameMonth ? undefined : "short",
     year: sameYear ? undefined : "numeric",
-    timeZone: timeZone,
-  });
-  const formattedEnd = end.toLocaleDateString("en-GB", { day: "numeric",  month: "short", year: "numeric", timeZone: timeZone });
+    timeZone,
+  }).format(start);
+  const formattedEnd = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone,
+  }).format(end);
 
-  return `${formattedStart} - ${formattedEnd}`;
-};
-
+  return `${formattedStart}–${formattedEnd}`;
+}

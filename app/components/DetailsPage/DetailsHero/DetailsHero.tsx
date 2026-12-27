@@ -67,13 +67,13 @@ function DetailsHero({
               initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
             >
               <Image
                 src={partner.logo}
                 width={24}
                 height={24}
-                alt="image"
+                alt=""
                 className="object-contain"
               />
               <p>Partnered with {partner.name}</p>
@@ -83,7 +83,7 @@ function DetailsHero({
               initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
             >
               {reviews.rating} ({reviews.count} reviews)
             </motion.div>
@@ -152,7 +152,7 @@ function DetailsHero({
             width={530}
             height={411}
             objectFit="cover"
-            alt="image"
+            alt=""
             className="w-[530px] h-[422px] object-cover rounded-[20px]"
           />
         </div>

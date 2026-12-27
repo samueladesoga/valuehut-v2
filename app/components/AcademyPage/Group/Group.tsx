@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import Button from "@/components/Button/Button";
+import { usePathname } from "next/navigation";
+import Button, { ButtonLink } from "@/components/Button/Button";
 import { IUpcomingClassesData } from "@/data/Academy/UpcomingClasses";
 import RegisterModal from "@/components/DetailsPage/RegisterModal/RegisterModal";
 import { getDisplayDate } from "@/utils/ConvertDate";
@@ -19,34 +19,19 @@ function Group({
   course,
 }: IUpcomingClassesData) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [combinedDate, setCombinedDate] = useState<string>("");
-  const router = useRouter();
   const pathname = usePathname();
+  // Worked out on every render so "Book Now" always shows the class date
+  // (it used to be set only after clicking "View Details", so the modal was blank).
+  const combinedDate = getDisplayDate(startDate, endDate, timeZone);
 
   const handleModalToggle = () => {
     setIsModalOpen((prev) => !prev);
   };
 
-  const handleClassesDetails = () => {
-    // Check if we're already on a details page
-    if (pathname.includes('/details/')) {
-      // If on details page, replace the current classSysId with the new one
-      const basePath = pathname.split('/details/')[0];
-      router.push(`${basePath}/details/${classSysId}`);
-    } else {
-      // If on academy page, add details path
-      router.push(`${pathname}/details/${classSysId}`);
-    }
-
-    const classDetail = course.classes.find(
-      (cls: { classSysId: string }) => cls.classSysId === classSysId
-    );
-
-    if (classDetail) {
-      const combinedDate = getDisplayDate(startDate, endDate, timeZone);
-      setCombinedDate(combinedDate);
-    }
-  };
+  // On a details page, swap the class id; on the course page, add the details path.
+  const detailsHref = pathname.includes("/details/")
+    ? `${pathname.split("/details/")[0]}/details/${classSysId}`
+    : `${pathname}/details/${classSysId}`;
 
   return (
     <div className="flex flex-col items-start gap-6 bg-white w-full p-6 rounded-xl">
@@ -55,7 +40,7 @@ function Group({
           Date
         </h4>
         <span className="text-xl font-semibold font-secondary text-main">
-          {`${getDisplayDate(startDate, endDate, timeZone)}`}
+          {combinedDate}
         </span>
       </div>
 
@@ -80,14 +65,14 @@ function Group({
       <div className="w-full flex gap-5 items-center">
         {!filled ? (
           <>
-            <Button
+            <ButtonLink
+              href={detailsHref}
               size="small"
               rounded="full"
               bgColor="bg-fill-brand-secondary"
-              onClick={handleClassesDetails}
             >
               View Details
-            </Button>
+            </ButtonLink>
             <Button
               size="small"
               rounded="full"
@@ -98,11 +83,9 @@ function Group({
             </Button>
           </>
         ) : (
-          <div className="w-full">
-            <button className="w-full py-2 px-5 rounded-full bg-[#BEBEBE] font-secondary font-normal text-xs text-main">
-              Fully Booked
-            </button>
-          </div>
+          <p className="w-full py-2 px-5 rounded-full bg-[#BEBEBE] font-secondary font-normal text-xs text-main text-center">
+            Fully Booked
+          </p>
         )}
       </div>
       {isModalOpen && (

@@ -37,7 +37,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
             duration: 0.5,
             delay: 0,
           }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <ServiceCard
             title="Consulting"
@@ -56,7 +56,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
             duration: 0.5,
             delay: 0.05,
           }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <ServiceCard
             title="Academy"
@@ -75,7 +75,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({
             duration: 0.5,
             delay: 0.1,
           }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <ServiceCard
             title="Talent Matching"

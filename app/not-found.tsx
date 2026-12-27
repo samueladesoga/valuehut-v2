@@ -16,7 +16,7 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main className="bg-[#f5f5f5]">
+    <div className="bg-[#f5f5f5]">
       <SolidNavbar />
       <div className="container px-4 xl:px-0 pt-40 pb-24 flex flex-col gap-10">
         <div className="flex flex-col gap-4 max-w-2xl">
@@ -34,7 +34,7 @@ export default function NotFound() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="flex flex-col gap-1 rounded-2xl bg-white p-6 hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-[#05668D]"
+                className="flex flex-col gap-1 rounded-2xl bg-white p-6 hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
               >
                 <span className="font-secondary text-lg font-semibold text-main">{link.label} →</span>
                 <span className="font-secondary text-sm text-secondary">{link.note}</span>
@@ -54,6 +54,6 @@ export default function NotFound() {
           .
         </p>
       </div>
-    </main>
+    </div>
   );
 }

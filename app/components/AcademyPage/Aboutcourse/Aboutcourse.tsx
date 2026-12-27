@@ -16,7 +16,7 @@ function Aboutcourse({ description, logo }: IAboutcourse) {
           {description}
         </p>
       </div>
-      <Image src={logo} width={150} height={150} alt="image" />
+      <Image src={logo} width={150} height={150} alt="" />
     </div>
   );
 }

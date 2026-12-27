@@ -24,12 +24,27 @@
   --duration-double: 10s;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* The site has a single light theme. Tell the browser so scrollbars and form
+   controls stay light, instead of flipping only the background in dark mode
+   and leaving dark text on a dark page. */
+html {
+  color-scheme: light;
+  /* Keep anchor targets and focused elements clear of the fixed navbar. */
+  scroll-padding-top: 7rem;
+  /* Show a tap highlight that matches the brand rather than the default grey. */
+  -webkit-tap-highlight-color: rgba(5, 102, 141, 0.15);
 }
+
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+  touch-action: manipulation;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -48,69 +63,19 @@ body {
   position: relative;
 }
 
-/* This will be the actual scrolling container */
-.logos-wrapper {
-  display: flex;
-  gap: 8px; /* Adjust gap between logos as needed */
-  animation: infinite-scroll 20s linear infinite; /* Infinite scroll animation */
-  width: max-content; /* Ensure the container is only as wide as the logos */
-}
-
-/* Keyframes for infinite scroll */
-@keyframes infinite-scroll {
-  0% {
-    transform: translateX(0); /* Start from the first set of logos */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
   }
-  100% {
-    transform: translateX(
-      -100%
-    ); /* Move the entire container by the width of all logos */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Duplicate logos with the same animation for seamless scrolling */
-.logos-wrapper::after {
-  content: "";
-  display: flex;
-  gap: 8px; /* Match the gap between logos */
-}
-
-.logos-wrapper .logo-item {
-  /* Optional: Add opacity/hover effects if needed */
-  transition: opacity 0.3s;
-  opacity: 0.75;
-}
-
-.logos-wrapper .logo-item:hover {
-  opacity: 1;
-}
-
-@keyframes fadeUp {
-  0% {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-up-0ms {
-  animation: fadeUp 500ms ease-out 0ms forwards; /* No delay */
-}
-
-.fade-up-50ms {
-  animation: fadeUp 500ms ease-out 50ms forwards; /* 50ms delay */
-}
-
-.fade-up-100ms {
-  animation: fadeUp 500ms ease-out 100ms forwards; /* 100ms delay */
-}
-
-.fade-up-150ms {
-  animation: fadeUp 500ms ease-out 150ms forwards; /* 150ms delay */
-}
 .hide-scrollbar::-webkit-scrollbar {
   display: none; 
 }

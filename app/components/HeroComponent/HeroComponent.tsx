@@ -73,7 +73,7 @@ const HeroComponent: React.FC<HeroSectionProps> = ({
           {showRating && (
             <div className="hidden md:flex justify-between items-center gap-3">
               {ratingImage && (
-                <Image src={ratingImage} width={86} height={86} alt="image" />
+                <Image src={ratingImage} width={86} height={86} alt="" />
               )}
 
               <div>

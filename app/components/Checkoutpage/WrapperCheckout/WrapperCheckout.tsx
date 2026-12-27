@@ -19,6 +19,7 @@ import ConfirmationModal from "../ConfirmationModal/ConfirmationModal";
 import { CheckoutDetails, CheckoutField, FieldErrors, PaymentMethodId } from "../types";
 import { countries } from "@/data/Countries/countries";
 import { getDisplayDate } from "@/utils/ConvertDate";
+import { useUnsavedChangesWarning } from "@/hooks/useUnsavedChangesWarning";
 import {
   CheckoutTotals,
   EMAIL_REGEX,
@@ -165,6 +166,17 @@ function CheckoutForm({ course, classDetail, country, isUk, unitPrice }: Checkou
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+
+  // Warn before leaving a half-filled checkout. Off while submitting, so a
+  // card-authentication redirect from Stripe isn't interrupted, and off once done.
+  const hasTypedDetails = [
+    details.fullName,
+    details.email,
+    details.company,
+    details.phone,
+    details.addressLine1,
+  ].some((value) => value.trim() !== "");
+  useUnsavedChangesWarning(hasTypedDetails && !submitting && !confirmation);
 
   const totals: CheckoutTotals = useMemo(
     () =>
@@ -421,7 +433,7 @@ function CheckoutForm({ course, classDetail, country, isUk, unitPrice }: Checkou
       onClick={handleSubmit}
       disabled={submitting}
       aria-busy={submitting}
-      className={`w-full rounded-xl bg-fill-brand-secondary text-main py-4 px-6 text-lg font-medium font-secondary hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#05668D] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-wait ${extraClass}`}
+      className={`w-full rounded-xl bg-fill-brand-secondary text-main py-4 px-6 text-lg font-medium font-secondary hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-wait ${extraClass}`}
     >
       {ctaLabel}
     </button>
@@ -440,16 +452,15 @@ function CheckoutForm({ course, classDetail, country, isUk, unitPrice }: Checkou
       <div className="container pb-36 lg:pb-36">
         <div className="flex flex-col gap-4 pt-36 pb-6 px-4 sm:px-0">
           <div>
-            <button
-              type="button"
-              className="py-1 px-[10px] bg-[#E4EEF3] rounded-full flex gap-2 items-center focus:outline-none focus:ring-2 focus:ring-[#05668D]"
-              onClick={() => router.back()}
+            <Link
+              href={`/academy/${course.slug}/details/${classDetail.classSysId}`}
+              className="w-fit py-1 px-[10px] bg-[#E4EEF3] rounded-full flex gap-2 items-center hover:bg-[#d5e4ec] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
             >
               <Image src="/less.svg" width={20} height={20} alt="" className="object-contain w-4 h-4" />
               <span className="text-main text-[15px] leading-[22px] font-secondary font-medium">
                 Back to class details
               </span>
-            </button>
+            </Link>
           </div>
           <h1 className="text-[40px] leading-[52px] font-medium text-[#141834]">Checkout</h1>
           <p className="font-secondary text-sm text-secondary">

@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Button from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import SectionPara from "@/components/SectionPara/SectionPara";
 import { useEffect, useRef, useState } from "react";
 import less from "@/less.svg";
 import greater from "@/greater.svg";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 interface Article {
@@ -35,7 +34,6 @@ export default function ArticlesSection({
   description,
   articles,
 }: ArticlesSectionProps) {
-  const router = useRouter();
   const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -55,9 +53,12 @@ export default function ArticlesSection({
     const container = containerRef.current;
     if (container) {
       const width = container.clientWidth;
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
       container.scrollTo({
         left: currentIndex * width,
-        behavior: "smooth",
+        behavior: reduceMotion ? "auto" : "smooth",
       });
     }
   }, [currentIndex]);
@@ -74,14 +75,15 @@ export default function ArticlesSection({
       </div>
       <div className="flex flex-col-reverse md:flex-col">
         <div className="flex justify-end w-full mt-[10px] md:mt-[-85px] ">
-          <Button
+          <ButtonLink
+            href="/blog"
             bgColor="bg-fill-brand-secondary"
             rounded="full"
             size="medium"
-            onClick={() => router.push("/blog")}
+            aria-label="View all articles"
           >
             View All
-          </Button>
+          </ButtonLink>
         </div>
 
         <div className="relative">
@@ -90,16 +92,16 @@ export default function ArticlesSection({
             ref={containerRef}
             style={{ scrollSnapType: "x mandatory" }}
           >
-            {articles.map((article, index: number) => (
+            {articles.map((article) => (
               <div
-                key={index}
+                key={article.slug}
                 className="flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-2"
                 style={{ scrollSnapAlign: "start" }}
               >
                 <div className="border border-gray-300 rounded-lg bg-white">
                   <Image
                     src={article.image}
-                    alt={article.title}
+                    alt=""
                     width={440}
                     height={241}
                     className="w-full h-[241px] object-cover bg-no-repeat rounded-t-md mb-4"
@@ -107,14 +109,12 @@ export default function ArticlesSection({
                   <div className="p-6">
                     <Link
                       href={`/blog/${article.slug}`}
-                      className="cursor-pointer text-lg font-primary line-clamp-1 max-w-96 font-semibold mb-2"
+                      className="cursor-pointer text-lg font-primary line-clamp-1 max-w-96 font-semibold mb-2 hover:underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
                     >
                       {article.title}
                     </Link>
-                    <p className="text-sm text-body mb-4">
-                      {article.description.length > 100
-                        ? `${article.description.slice(0, 135)}...`
-                        : article.description}
+                    <p className="text-sm text-body mb-4 line-clamp-3 break-words">
+                      {article.description}
                     </p>
                     <div>
                       <p className="text-xs text-secondary font-normal font-secondary">
@@ -129,18 +129,22 @@ export default function ArticlesSection({
 
           <div className="absolute  bottom-[-70px] left-3 block md:hidden transform -translate-y-1/2">
             <button
+              type="button"
               onClick={handlePrev}
-              className=" w-8 h-8 bg-white  flex items-center justify-center rounded-full hover:bg-gray-100"
+              aria-label="Previous article"
+              className=" w-8 h-8 bg-white  flex items-center justify-center rounded-full hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
             >
-              <Image src={less} alt="less" />
+              <Image src={less} alt="" />
             </button>
           </div>
           <div className="absolute  left-14  bottom-[-70px] block md:hidden transform -translate-y-1/2">
             <button
+              type="button"
               onClick={handleNext}
-              className=" w-8 h-8 bg-white  flex items-center justify-center rounded-full hover:bg-gray-100"
+              aria-label="Next article"
+              className=" w-8 h-8 bg-white  flex items-center justify-center rounded-full hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
             >
-              <Image src={greater} alt="greater" />
+              <Image src={greater} alt="" />
             </button>
           </div>
         </div>

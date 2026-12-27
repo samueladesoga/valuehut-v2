@@ -1,7 +1,7 @@
 import React from "react";
 
 export const inputClass = (hasError: boolean) =>
-  `w-full py-3 px-4 rounded-lg border bg-white font-secondary text-base !leading-[24px] text-main placeholder:text-[#8A8D9F] focus:outline-none focus:ring-2 focus:ring-[#05668D] focus:border-[#05668D] ${
+  `w-full py-3 px-4 rounded-lg border bg-white font-secondary text-base !leading-[24px] text-main placeholder:text-[#8A8D9F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:border-[#05668D] ${
     hasError ? "border-red-600" : "border-[#BFBFBF]"
   }`;
 

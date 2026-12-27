@@ -1,8 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import Button from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import SectionPara from "@/components/SectionPara/SectionPara";
 import Card from "@/components/Card/Card";
@@ -26,11 +25,6 @@ const productDelivery = {
 };
 
 const ServicesOverview = () => {
-  const router = useRouter();
-
-  const navigateToConsulting = () => {
-    router.push("/consulting");
-  };
 
   return (
     <section className="max-w-[924px] px-6 xl:px-0 pt-12 pb-4 flex flex-col mx-auto gap-4">
@@ -56,7 +50,7 @@ const ServicesOverview = () => {
           initial={{ rotate: -10, x: 65 }}
           whileInView={{ rotate: 0, x: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <Card {...deliveryManagement} />
         </motion.div>
@@ -66,20 +60,20 @@ const ServicesOverview = () => {
           initial={{ rotate: 10, x: -65 }}
           whileInView={{ rotate: 0, x: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <Card {...productDelivery} />
         </motion.div>
       </div>
       <div className="flex justify-center mt-8">
-        <Button
+        <ButtonLink
+          href="/consulting"
           bgColor="bg-fill-brand-secondary"
           rounded="full"
           size="medium"
-          onClick={navigateToConsulting}
         >
           See consulting services
-        </Button>
+        </ButtonLink>
       </div>
     </section>
   );

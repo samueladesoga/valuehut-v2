@@ -10,12 +10,11 @@ import ConsultancyServiceItem from "@/components/Consulting/ConsultancyServiceIt
 import leftImage from "@/consulting/left-image.jpeg";
 import rightImage from "@/consulting/valuehut-image.jpeg";
 import Image from "next/image";
-import Button from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import { ChevronRight } from "lucide-react";
 import WhyChooseUs from "@/components/WhyChooseUs/WhyChooseUs";
 import { proofStats } from "@/data/shared/proofStats";
 import ClientReviews from "@/components/ClientReviews/ClientReviews";
-import { useRouter } from "next/navigation";
 
 const getBackgroundColor = (index: number) => {
   const colors = [
@@ -29,11 +28,6 @@ const getBackgroundColor = (index: number) => {
 };
 
 function Consulting() {
-  const router = useRouter();
-
-  const navigateToContactUs = () => {
-    router.push("/contact-us");
-  };
   const [openIndex, setOpenIndex] = useState<number>(0);
   return (
     <div className="bg-[#f5f5f5]">
@@ -131,7 +125,7 @@ function Consulting() {
             initial={{ rotate: -10, x: 65 }}
             whileInView={{ rotate: 0, x: 0 }}
             transition={{ duration: 0.5 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <Image
               src={leftImage}
@@ -147,7 +141,7 @@ function Consulting() {
             initial={{ rotate: 10, x: -65 }}
             whileInView={{ rotate: 0, x: 0 }}
             transition={{ duration: 0.5 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <Image
               src={rightImage}
@@ -168,16 +162,16 @@ function Consulting() {
             Creating better ways of working and leading.
           </p>
 
-          <Button
+          <ButtonLink
+            href="/contact-us"
             bgColor="bg-fill-brand-secondary"
             size="medium"
             icon={<ChevronRight />}
             rounded="full"
             className="mt-5 text-start "
-            onClick={navigateToContactUs}
           >
             Get in touch
-          </Button>
+          </ButtonLink>
         </div>
       </div>
 

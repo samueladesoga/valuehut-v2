@@ -59,8 +59,13 @@ export default {
       },
       animation: {
         scroll: "scroll 40s linear infinite",
+        "logo-marquee": "logo-marquee 20s linear infinite",
       },
       keyframes: {
+        "logo-marquee": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
         scroll: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(calc(-250px * 14))" },

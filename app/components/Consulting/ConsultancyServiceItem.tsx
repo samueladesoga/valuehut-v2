@@ -60,17 +60,19 @@ const ConsultancyServiceItem: React.FC<ConsultancyServiceItemProps> = ({
   return (
     <div
       ref={itemRef}
-      className={`transition-all rounded-t-[20px]  p-4  last:rounded-b-[20px] scroll-mt-28 ${backgroundColor}`}
+      className={`transition-colors rounded-t-[20px]  p-4  last:rounded-b-[20px] scroll-mt-28 ${backgroundColor}`}
     >
-      <button
-        onClick={handleClick}
-        aria-expanded={isOpen}
-        className="w-full text-left p-4 sm:p-6 flex justify-between items-center"
-      >
-        <h3 className="text-xl sm:text-2xl font-secondary font-semibold ">
+      {/* Heading wraps the button: a heading can't sit inside a button. */}
+      <h3 className="text-xl sm:text-2xl font-secondary font-semibold ">
+        <button
+          type="button"
+          onClick={handleClick}
+          aria-expanded={isOpen}
+          className="w-full text-left p-4 sm:p-6 flex justify-between items-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
+        >
           {title}
-        </h3>
-      </button>
+        </button>
+      </h3>
 
       <div
         className={`grid transition-[grid-template-rows] duration-700 ease-in-out ${

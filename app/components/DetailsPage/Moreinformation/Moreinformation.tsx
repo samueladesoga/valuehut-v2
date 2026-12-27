@@ -18,7 +18,7 @@ const MoreInformation: React.FC = () => {
               src="/greater.svg"
               width={24}
               height={24}
-              alt="icon"
+              alt=""
               className="w-3 h-3 object-contain"
             />
             {item.isLink ? (

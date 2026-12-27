@@ -39,8 +39,8 @@ const Input: React.FC<InputProps> = ({
           required={required}
           className={`w-full p-4 border text-sm border-[#bfbfbf] font-normal rounded-md text-secondary ${
             error
-              ? "border-red-500 focus:outline-red-500"
-              : "border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+              ? "border-red-500 focus-visible:outline-red-500"
+              : "border-gray-300 focus-visible:border-blue-500 focus-visible:ring-blue-500"
           }`}
         />
         {icon && <span className="absolute right-3 top-3">{icon}</span>}

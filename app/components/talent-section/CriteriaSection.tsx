@@ -4,8 +4,7 @@ import React from "react";
 import Image from "next/image";
 import arrowright from "@/icons/arrowright.svg";
 import CriteriImage from "@/images/CriteriaImage.png";
-import Button from "../Button/Button";
-import Link from "next/link";
+import { ButtonLink } from "../Button/Button";
 
 interface CriteriaSectionProps {
   title?: string;
@@ -51,16 +50,15 @@ const CriteriaSection: React.FC<CriteriaSectionProps> = ({
               </li>
             ))}
           </ul>
-          <Link href={buttonLink || ""} target="_blank">
-            <Button
+          <ButtonLink
+              href={buttonLink || ""} external
               bgColor="bg-fill-brand-secondary"
               size="medium"
               rounded="full"
               className="mt-8 "
             >
               {buttonLabel}
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
 
         <div>

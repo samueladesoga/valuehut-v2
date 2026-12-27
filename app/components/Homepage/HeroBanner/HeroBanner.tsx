@@ -1,10 +1,9 @@
 "use client";
 
 import React from "react";
-import Button from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
 
 interface HeroBannerProps {
@@ -40,7 +39,7 @@ export default function HeroBanner({
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
             >
               {title}
             </motion.h2>
@@ -49,7 +48,7 @@ export default function HeroBanner({
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
             >
               {subtitle}
             </motion.p>
@@ -57,11 +56,11 @@ export default function HeroBanner({
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              viewport={{ once: false, amount: 0.1 }}
+              viewport={{ once: true, amount: 0.1 }}
               className="flex text-start text-main"
             >
-              <Link href={btnLink}>
-                <Button
+              <ButtonLink
+                  href={btnLink}
                   bgColor="bg-fill-brand-secondary"
                   size="medium"
                   icon={<ChevronRight />}
@@ -69,8 +68,7 @@ export default function HeroBanner({
                   className="mt-5 text-start font-semibold"
                 >
                   {btnText}
-                </Button>
-              </Link>
+                </ButtonLink>
             </motion.div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, ChangeEvent, useRef, FormEvent } from "react";
+import { useUnsavedChangesWarning } from "@/hooks/useUnsavedChangesWarning";
 import Button from "@/components/Button/Button";
 import emailjs from "@emailjs/browser";
 
@@ -53,7 +54,7 @@ const ENGAGEMENT_TYPES = ["Permanent", "Contract", "Interim"];
 const TIMELINE_OPTIONS = ["ASAP", "1–3 months", "3–6 months", "Just researching"];
 
 const inputClasses =
-  "w-full p-4 border text-sm border-[#bfbfbf] font-normal rounded-md text-main bg-white focus:outline-none focus:ring-2 focus:ring-[#05668D] focus:border-[#05668D] aria-[invalid=true]:border-red-600";
+  "w-full p-4 border text-sm border-[#bfbfbf] font-normal rounded-md text-main bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D] focus-visible:border-[#05668D] aria-[invalid=true]:border-red-600";
 
 const MIN_MESSAGE_LENGTH = 20;
 
@@ -96,6 +97,12 @@ const ContactForm: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sent" | "failed">("idle");
+
+  // Warn before leaving with a message typed but not sent.
+  useUnsavedChangesWarning(
+    !isLoading &&
+      Object.values(formData).some((value) => String(value).trim() !== "")
+  );
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -239,7 +246,7 @@ const ContactForm: React.FC = () => {
               value={formData.fullName}
               onChange={handleChange}
               className={inputClasses}
-              placeholder="Full name"
+              placeholder="e.g. Ada Obi…"
               autoComplete="name"
             />
             {fieldError("fullName")}
@@ -259,7 +266,8 @@ const ContactForm: React.FC = () => {
                 value={formData.email}
                 onChange={handleChange}
                 className={inputClasses}
-                placeholder="Enter your email"
+                placeholder="name@company.com…"
+                spellCheck={false}
                 autoComplete="email"
               />
               {fieldError("email")}
@@ -277,7 +285,7 @@ const ContactForm: React.FC = () => {
                 value={formData.companyName}
                 onChange={handleChange}
                 className={inputClasses}
-                placeholder="Your company"
+                placeholder="e.g. Acme Ltd…"
                 autoComplete="organization"
               />
               {fieldError("companyName")}
@@ -298,7 +306,8 @@ const ContactForm: React.FC = () => {
               value={formData.phone}
               onChange={handleChange}
               className={inputClasses}
-              placeholder="Enter your phone number"
+              placeholder="e.g. +44 7700 900123…"
+              autoComplete="tel"
             />
           </div>
 
@@ -391,7 +400,8 @@ const ContactForm: React.FC = () => {
                   value={formData.groupSize}
                   onChange={handleChange}
                   className={inputClasses}
-                  placeholder="Number of attendees"
+                  placeholder="e.g. 8…"
+                  inputMode="numeric"
                 />
               </div>
             </>
@@ -467,7 +477,8 @@ const ContactForm: React.FC = () => {
                     value={formData.groupSize}
                     onChange={handleChange}
                     className={inputClasses}
-                    placeholder="Number of positions"
+                    placeholder="e.g. 2…"
+                    inputMode="numeric"
                   />
                 </div>
               </div>
@@ -509,7 +520,7 @@ const ContactForm: React.FC = () => {
               value={formData.message}
               onChange={handleChange}
               className={inputClasses}
-              placeholder="Tell us more about what you need"
+              placeholder="Tell us more about what you need…"
               rows={4}
             ></textarea>
             <div className="flex justify-between gap-4 mt-1">
@@ -530,9 +541,10 @@ const ContactForm: React.FC = () => {
             size="medium"
             rounded="lg"
             className="w-full !text-sm"
+            type="submit"
             disabled={isLoading}
           >
-            {isLoading ? "Sending..." : "Send Message"}
+            {isLoading ? "Sending…" : "Send Message"}
           </Button>
           <div aria-live="polite">
             {status === "sent" && (

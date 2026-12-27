@@ -1,6 +1,5 @@
 import React from "react";
-import Button from "@/components/Button/Button";
-import { useRouter } from "next/navigation";
+import { ButtonLink } from "@/components/Button/Button";
 
 interface ServiceCardProps {
   title: string;
@@ -21,8 +20,6 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   divRef,
   className,
 }) => {
-  const router = useRouter();
-
   return (
     <div
       ref={divRef}
@@ -33,14 +30,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         <p className="text-sm mb-6 font-secondary ">{description}</p>
       </div>
 
-      <Button
+      <ButtonLink
+        href={href}
         size="medium"
         rounded="full"
         className="bg-transparent border border-white"
-        onClick={() => router.push(href)}
       >
         {buttonText}
-      </Button>
+      </ButtonLink>
     </div>
   );
 };

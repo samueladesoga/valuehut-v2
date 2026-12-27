@@ -15,7 +15,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="bg-[#f5f5f5]">
+    <div className="bg-[#f5f5f5]">
       <div className="container px-4 xl:px-0 pt-40 pb-24 flex flex-col gap-6 max-w-2xl">
         <h1 className="text-[44px] leading-[52px] font-primary font-medium text-main">
           Something went wrong
@@ -32,7 +32,7 @@ export default function Error({
           <button
             type="button"
             onClick={reset}
-            className="rounded-full bg-fill-brand-secondary px-6 py-3 font-secondary text-sm font-medium text-main hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#05668D]"
+            className="rounded-full bg-fill-brand-secondary px-6 py-3 font-secondary text-sm font-medium text-main hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05668D]"
           >
             Try again
           </button>
@@ -44,6 +44,6 @@ export default function Error({
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

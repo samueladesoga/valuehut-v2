@@ -1,18 +1,15 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import Button from "@/components/Button/Button";
-import { useRouter } from "next/navigation";
+import { ButtonLink } from "@/components/Button/Button";
 
+const linkClass =
+  "text-accentsecondary text-sm font-normal font-secondary hover:underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032432]";
+
+// Server component: the year is worked out on the server, so it can't differ
+// between the server and browser render.
 const Footer: React.FC = () => {
-  const router = useRouter();
   const currentYear = new Date().getFullYear();
-
-  const navigateToContactUs = () => {
-    router.push("/contact-us");
-  };
 
   return (
     <footer className="w-full bg-fill-neutral-strong">
@@ -21,7 +18,7 @@ const Footer: React.FC = () => {
           <div className="space-y-8">
             <Image
               src="/images/footerImg.png"
-              alt="Company name"
+              alt="ValueHut Consulting"
               width={70}
               height={70}
             />
@@ -39,7 +36,7 @@ const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/consulting"
-                      className="text-accentsecondary text-sm font-normal font-secondary"
+                      className={linkClass}
                     >
                       Consulting
                     </Link>
@@ -47,7 +44,7 @@ const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/academy"
-                      className="text-accentsecondary text-sm font-normal font-secondary"
+                      className={linkClass}
                     >
                       Academy
                     </Link>
@@ -55,7 +52,7 @@ const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/talent-matching"
-                      className="text-accentsecondary text-sm font-normal font-secondary"
+                      className={linkClass}
                     >
                       Talent matching
                     </Link>
@@ -68,27 +65,27 @@ const Footer: React.FC = () => {
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
                   <li>
-                    <Link href="/about-us" className="text-accentsecondary text-sm font-normal font-secondary">
+                    <Link href="/about-us" className={linkClass}>
                       About Us
                     </Link>
                   </li>
                   <li>
-                    <Link href="/scrum-day-nigeria" className="text-accentsecondary text-sm font-normal font-secondary">
+                    <Link href="/scrum-day-nigeria" className={linkClass}>
                       Scrum Day Nigeria
                     </Link>
                   </li>
                   <li>
-                    <Link href="/blog" className="text-accentsecondary text-sm font-normal font-secondary">
+                    <Link href="/blog" className={linkClass}>
                       Blog
                     </Link>
                   </li>
                   <li>
-                    <Link href="/faqs" className="text-accentsecondary text-sm font-normal font-secondary">
+                    <Link href="/faqs" className={linkClass}>
                       FAQs
                     </Link>
                   </li>
                   <li>
-                    <Link href="/contact-us" className="text-accentsecondary text-sm font-normal font-secondary">
+                    <Link href="/contact-us" className={linkClass}>
                       Contact Us
                     </Link>
                   </li>
@@ -102,16 +99,19 @@ const Footer: React.FC = () => {
                   <li>
                     <Link
                       target="_blank"
+                      rel="noopener noreferrer"
                       href="https://linkedin.com/company/valuehut-limited"
-                      className="text-accentsecondary text-sm font-normal font-secondary"
+                      className={linkClass}
                     >
                       LinkedIn
                     </Link>
                   </li>
                   <li>
                     <Link
+                      target="_blank"
+                      rel="noopener noreferrer"
                       href="https://www.scrum.org/valuehut-consulting-limited"
-                      className="text-accentsecondary text-sm font-normal font-secondary"
+                      className={linkClass}
                     >
                       ValueHut on Scrum.Org
                     </Link>
@@ -130,13 +130,23 @@ const Footer: React.FC = () => {
                     <p className="text-accentsecondary text-sm font-normal font-secondary">
                       UK office:
                     </p>
-                    <p>Email: info@valuehut.co</p>
+                    <p>
+                      Email:{" "}
+                      <a href="mailto:info@valuehut.co" className={linkClass}>
+                        info@valuehut.co
+                      </a>
+                    </p>
                   </li>
                   <li>
                     <p className="text-accentsecondary text-sm font-normal font-secondary">
                       Nigeria office:
                     </p>
-                    <p>Email: info@valuehut.co</p>
+                    <p>
+                      Email:{" "}
+                      <a href="mailto:info@valuehut.co" className={linkClass}>
+                        info@valuehut.co
+                      </a>
+                    </p>
                   </li>
                 </ul>
               </div>
@@ -154,27 +164,23 @@ const Footer: React.FC = () => {
               </p>
             </div>
             <div className="flex justify-center  items-center w-full mt-8 md:mt-0 sm:w-auto  ">
-              <Button
+              <ButtonLink
+                href="/contact-us"
                 rounded="full"
                 size="small"
                 bgColor="bg-fill-brand-secondary"
                 className=" text-main px-6 py-3"
-                onClick={navigateToContactUs}
               >
                 Let&apos;s get in touch
-              </Button>
+              </ButtonLink>
             </div>
           </div>
         </div>
         <div className="mt-10 pt-8 sm:mt-20 lg:mt-24  w-full flex justify-center md:justify-between ">
           <div className="flex flex-col-reverse sm:flex-row w-full justify-between text-sm  font-secondary text-accentmain font-medium">
             <p className="text-sm font-secondary text-accentmain mt-4  sm:mt-0 w-full  text-center md:text-start justify-center  font-medium">
-              2014 - {currentYear} ValueHut Consulting Limited - All rights reserved.
+              © 2014–{currentYear} ValueHut Consulting Limited. All rights reserved.
             </p>
-            <nav className=" w-full flex  gap-10 justify-between md:justify-end">
-              <Link href="#">Privacy Policy</Link>
-              <Link href="#">Terms & Conditions</Link>
-            </nav>
           </div>
         </div>
       </div>
